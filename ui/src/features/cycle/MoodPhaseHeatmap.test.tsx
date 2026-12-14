@@ -12,11 +12,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MoodPhaseHeatmap } from "./MoodPhaseHeatmap";
 
 // ChartContainer uses Recharts ResponsiveContainer which requires ResizeObserver
-globalThis.ResizeObserver = vi.fn(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-})) as unknown as typeof ResizeObserver;
+globalThis.ResizeObserver = vi.fn(function () {
+  return {
+    observe: vi.fn(),
+    unobserve: vi.fn(),
+    disconnect: vi.fn(),
+  };
+}) as unknown as typeof ResizeObserver;
 
 const mockListMoodObservations = vi.fn();
 const mockListCycles = vi.fn();

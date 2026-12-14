@@ -6,11 +6,13 @@ import { LocalDateSchema } from "@gen/openmenses/v1/types_pb";
 import { CycleLengthChart } from "./CycleLengthChart";
 
 // Mock ResizeObserver before importing recharts
-globalThis.ResizeObserver = vi.fn(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-})) as unknown as typeof ResizeObserver;
+globalThis.ResizeObserver = vi.fn(function () {
+  return {
+    observe: vi.fn(),
+    unobserve: vi.fn(),
+    disconnect: vi.fn(),
+  };
+}) as unknown as typeof ResizeObserver;
 
 describe("CycleLengthChart", () => {
   beforeEach(() => {

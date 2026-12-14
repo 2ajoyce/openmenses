@@ -11,11 +11,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MoodPhaseChart } from "./MoodPhaseChart";
 
 // Mock ResizeObserver before importing recharts
-globalThis.ResizeObserver = vi.fn(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-})) as unknown as typeof ResizeObserver;
+globalThis.ResizeObserver = vi.fn(function () {
+  return {
+    observe: vi.fn(),
+    unobserve: vi.fn(),
+    disconnect: vi.fn(),
+  };
+}) as unknown as typeof ResizeObserver;
 
 const mockListMoodObservations = vi.fn();
 const mockListCycles = vi.fn();
